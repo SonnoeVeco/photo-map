@@ -36,3 +36,50 @@ const places = [
   {"name": "Castlefield", "category": "Historic Architecture", "coords": [53.473940217273395, -2.253159632457775], "description": "The historic heart of Manchester, featuring the site of the Roman fort of Mamucium, restored canals, Victorian warehouses and railway viaducts.", "website": "https://www.visitmanchester.com/listing/castlefield/27422101/", "base": "castlefield", "count": 1},
   {"name": "Earl's Hill", "category": "National Landscape", "coords": [52.637993390898494, -2.8741504331075944], "description": "A prominent hill in the Shropshire Hills National Landscape, offering panoramic views, woodland, heathland and opportunities for walking and wildlife photography.", "website": "https://www.shropshirewildlifetrust.org.uk/nature-reserves/earls-and-pontesford-hill", "base": "earls-hill", "count": 10}
 ];
+
+const verifiedPhotoCounts = {
+  "arthurs-seat": 1,
+  "beeston": 3,
+  "caerfilly": 6,
+  "chester-zoo": 5,
+  "clifford": 4,
+  "craigmillar-castle": 1,
+  "edinburgh-castle": 1,
+  "flint": 10,
+  "gwrych": 4,
+  "kinder-scout": 23,
+  "llangollen": 9,
+  "long-mynd-bur-way": 12,
+  "ludlow-castle": 8,
+  "minster": 10,
+  "pontcysyllte-aqueduct": 5,
+  "royal-crescent": 1,
+  "shrewsberry": 6,
+  "snowdon": 7,
+  "stokesay": 5,
+  "talacre-lighthouse": 15,
+  "tantallon-castle": 7,
+  "tenby": 11,
+  "trentham-monkey-forest": 11,
+  "valle-crucis-abbey": 4
+};
+
+const photoAliases = {
+  "york-minster": "minster",
+  "cliffords-tower": "clifford",
+  "beeston-castle": "beeston",
+  "caerphilly": "caerfilly",
+  "caerphilly-castle": "caerfilly",
+  "flint-castle": "flint",
+  "gwrych-castle": "gwrych",
+  "shrewsbury": "shrewsberry",
+  "stokesay-castle": "stokesay"
+};
+
+places.forEach(place => {
+  place.base = photoAliases[place.base] || place.base;
+
+  if (Object.hasOwn(verifiedPhotoCounts, place.base)) {
+    place.count = verifiedPhotoCounts[place.base];
+  }
+});
